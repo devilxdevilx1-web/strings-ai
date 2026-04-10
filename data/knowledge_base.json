@@ -1,0 +1,198 @@
+{
+    "concepts": [
+        {
+            "id": "C001",
+            "topic": "String Fundamentals",
+            "subtopics": [
+                "Immutability",
+                "String builders",
+                "ASCII vs Unicode"
+            ],
+            "key_points": [
+                "Strings in Python are immutable — concatenation creates new objects.",
+                "Use list + ''.join() for building strings in loops — O(n) vs O(n^2).",
+                "ord('a') = 97, chr(97) = 'a' — useful for index-based character operations.",
+                "Lowercase letters: 97-122, Uppercase: 65-90, Digits: 48-57"
+            ],
+            "common_tricks": [
+                "s[::-1] to reverse a string",
+                "sorted(s) returns a sorted character list",
+                "Counter(s) gives character frequency in O(n)",
+                "s.translate(str.maketrans('', '', chars_to_remove)) for fast deletion"
+            ]
+        },
+        {
+            "id": "C002",
+            "topic": "Palindrome Techniques",
+            "subtopics": [
+                "Check palindrome",
+                "Longest palindromic substring",
+                "Palindrome partitioning"
+            ],
+            "key_points": [
+                "A string is palindrome if it reads same forwards and backwards.",
+                "Expand-around-center: 2n-1 centers for n-length string.",
+                "Manacher's algorithm finds all palindromic substrings in O(n).",
+                "LPS (Longest Palindromic Subsequence) != LPS (Longest Palindromic Substring)."
+            ],
+            "common_tricks": [
+                "is_palindrome = s == s[::-1]",
+                "For even palindromes, center is between two chars",
+                "dp[i][j] palindrome: s[i]==s[j] and dp[i+1][j-1]"
+            ]
+        },
+        {
+            "id": "C003",
+            "topic": "Sliding Window Mastery",
+            "subtopics": [
+                "Fixed window",
+                "Variable window",
+                "Multiple conditions"
+            ],
+            "key_points": [
+                "Fixed window: maintain window of exactly k elements.",
+                "Variable window: shrink/expand based on condition.",
+                "Use Counter or defaultdict for character frequency.",
+                "Track 'satisfied' count to avoid O(26) comparisons."
+            ],
+            "common_tricks": [
+                "have/need counter pattern for minimum window problems",
+                "formed variable tracks how many chars meet requirement",
+                "max_count trick in character replacement problems"
+            ]
+        },
+        {
+            "id": "C004",
+            "topic": "String Hashing",
+            "subtopics": [
+                "Polynomial hash",
+                "Rolling hash",
+                "Rabin-Karp"
+            ],
+            "key_points": [
+                "Polynomial hash: h = sum(s[i] * p^i) mod M",
+                "Rolling hash: remove leftmost, add rightmost in O(1).",
+                "Choose large prime M to minimize collisions.",
+                "Double hashing reduces collision probability."
+            ],
+            "common_tricks": [
+                "h = (h * base + ord(c)) % mod",
+                "Remove: h = (h - ord(removed) * power) % mod",
+                "Always verify on hash match to handle collisions"
+            ]
+        },
+        {
+            "id": "C005",
+            "topic": "Trie Applications",
+            "subtopics": [
+                "Basic Trie",
+                "Compressed Trie",
+                "Trie + DFS"
+            ],
+            "key_points": [
+                "Trie: O(m) insert/search where m is word length.",
+                "Memory: each node has up to 26 children for lowercase.",
+                "is_end flag marks complete words.",
+                "Trie + backtracking powerful for word search on grid."
+            ],
+            "common_tricks": [
+                "Use dict() instead of list[26] for sparse alphabets",
+                "Store word at end node for easy retrieval",
+                "Delete matched words from Trie to avoid duplicates in search"
+            ]
+        },
+        {
+            "id": "C006",
+            "topic": "Dynamic Programming on Strings",
+            "subtopics": [
+                "1D DP",
+                "2D DP on two strings",
+                "Interval DP"
+            ],
+            "key_points": [
+                "LCS forms the basis for many string DP problems.",
+                "Edit distance uses 3 operations: insert, delete, replace.",
+                "Interval DP: dp[i][j] = optimal for substring s[i..j].",
+                "Space optimization: rolling array reduces 2D to 1D."
+            ],
+            "common_tricks": [
+                "LPS = LCS(s, reverse(s))",
+                "Min deletions for palindrome = n - LPS length",
+                "Precompute palindrome table before backtracking"
+            ]
+        },
+        {
+            "id": "C007",
+            "topic": "KMP and String Matching",
+            "subtopics": [
+                "Failure function",
+                "KMP matching",
+                "Z-algorithm"
+            ],
+            "key_points": [
+                "Failure function: lps[i] = length of longest proper prefix which is also suffix.",
+                "KMP avoids backtracking by using failure function.",
+                "Z-algorithm: z[i] = length of longest substring starting from s[i] that is prefix of s.",
+                "Both achieve O(n+m) pattern matching."
+            ],
+            "common_tricks": [
+                "Concatenate pattern + '#' + text for palindrome problems",
+                "Repeated string: s+s contains t if t is rotation of s",
+                "lps[-1] > 0 means string has repeated pattern"
+            ]
+        },
+        {
+            "id": "C008",
+            "topic": "Character Frequency Tricks",
+            "subtopics": [
+                "26-array trick",
+                "Bitmask for presence",
+                "XOR tricks"
+            ],
+            "key_points": [
+                "Use int array of size 26 for O(1) space with lowercase letters.",
+                "Bitmask: use 26-bit integer to track present characters.",
+                "XOR: x ^ x = 0, useful for finding unique characters.",
+                "Two arrays are anagrams if their frequency arrays are equal."
+            ],
+            "common_tricks": [
+                "freq[ord(c) - ord('a')] += 1",
+                "mask |= (1 << (ord(c) - ord('a')))",
+                "Compare freq arrays: all(a==b for a,b in zip(f1,f2))"
+            ]
+        }
+    ],
+    "complexity_guide": {
+        "O(n)": [
+            "Sliding Window",
+            "Two Pointers",
+            "Linear scan",
+            "KMP",
+            "Rolling Hash"
+        ],
+        "O(n log n)": [
+            "Sorting-based solutions",
+            "Suffix Array construction"
+        ],
+        "O(n^2)": [
+            "Naive palindrome check",
+            "Basic DP on one string"
+        ],
+        "O(m*n)": [
+            "LCS/Edit Distance DP",
+            "2D DP on two strings"
+        ],
+        "O(n * 2^n)": [
+            "Backtracking / generate all subsets"
+        ]
+    },
+    "interview_tips": [
+        "Always clarify: case sensitivity? ASCII only or Unicode?",
+        "Ask about immutability constraints (in-place modification?)",
+        "Consider edge cases: empty string, single character, all same characters",
+        "Start with brute force, then optimize",
+        "For substring problems, always consider sliding window first",
+        "For two-string problems, always consider DP",
+        "For prefix/word search problems, consider Trie"
+    ]
+}

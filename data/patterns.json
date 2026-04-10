@@ -1,0 +1,333 @@
+{
+    "patterns": [
+        {
+            "name": "Sliding Window",
+            "id": "sliding_window",
+            "description": "Maintain a window of elements that satisfies certain conditions. Expand or shrink the window based on constraints.",
+            "when_to_use": [
+                "Finding substrings with specific properties",
+                "Maximum/minimum length subarray/substring",
+                "Subarray with given sum or condition",
+                "Problems involving contiguous sequences"
+            ],
+            "keywords": [
+                "substring",
+                "subarray",
+                "window",
+                "contiguous",
+                "longest",
+                "shortest",
+                "minimum window",
+                "maximum",
+                "k distinct",
+                "without repeating",
+                "anagram"
+            ],
+            "regex_signals": [
+                "longest.*substring",
+                "shortest.*substring",
+                "minimum.*window",
+                "k.*distinct",
+                "without.*repeat",
+                "anagram.*substring",
+                "sliding"
+            ],
+            "variants": [
+                {
+                    "name": "Fixed-size window",
+                    "use_case": "When window size is given (e.g., find anagrams of length k)",
+                    "template": "Use two pointers with fixed distance"
+                },
+                {
+                    "name": "Variable-size window",
+                    "use_case": "When window shrinks/grows based on condition",
+                    "template": "Expand right, shrink left when constraint violated"
+                }
+            ],
+            "time_complexity": "O(n)",
+            "space_complexity": "O(k) where k is window constraint",
+            "common_mistakes": [
+                "Forgetting to handle edge cases (empty string, k=0)",
+                "Off-by-one errors in window boundaries",
+                "Not updating the result after final window"
+            ],
+            "template_code": "def sliding_window(s, k):\n    left = 0\n    result = 0\n    window_data = {}  # or Counter\n    for right in range(len(s)):\n        # Expand: add s[right] to window\n        window_data[s[right]] = window_data.get(s[right], 0) + 1\n        # Shrink: while constraint violated\n        while len(window_data) > k:  # example constraint\n            window_data[s[left]] -= 1\n            if window_data[s[left]] == 0:\n                del window_data[s[left]]\n            left += 1\n        # Update result\n        result = max(result, right - left + 1)\n    return result"
+        },
+        {
+            "name": "Hashing",
+            "id": "hashing",
+            "description": "Use hash maps or sets to store and quickly look up frequency, existence, or grouping of characters/substrings.",
+            "when_to_use": [
+                "Character frequency counting",
+                "Anagram detection and grouping",
+                "Substring existence checks",
+                "Duplicate detection"
+            ],
+            "keywords": [
+                "frequency",
+                "count",
+                "anagram",
+                "duplicate",
+                "unique",
+                "distinct",
+                "group",
+                "map",
+                "dictionary",
+                "hash",
+                "occurrence"
+            ],
+            "regex_signals": [
+                "frequency.*char",
+                "count.*occurrence",
+                "anagram",
+                "group.*similar",
+                "unique.*character",
+                "duplicate"
+            ],
+            "variants": [
+                {
+                    "name": "Frequency Map",
+                    "use_case": "Count character occurrences",
+                    "template": "collections.Counter or defaultdict(int)"
+                },
+                {
+                    "name": "Rolling Hash",
+                    "use_case": "Pattern matching, repeated substring detection",
+                    "template": "Polynomial rolling hash with mod"
+                }
+            ],
+            "time_complexity": "O(n) average",
+            "space_complexity": "O(k) where k is unique elements",
+            "common_mistakes": [
+                "Hash collisions in rolling hash",
+                "Not handling empty inputs",
+                "Using list instead of dict for sparse data"
+            ],
+            "template_code": "from collections import Counter\ndef hash_approach(s, t):\n    count_s = Counter(s)\n    count_t = Counter(t)\n    # Compare frequencies\n    return count_s == count_t"
+        },
+        {
+            "name": "Two Pointers",
+            "id": "two_pointers",
+            "description": "Use two indices to traverse the string from different directions or at different speeds to find pairs or subsequences.",
+            "when_to_use": [
+                "Palindrome checking",
+                "Reversing strings or parts of strings",
+                "Finding pairs with specific properties",
+                "Merging sorted sequences"
+            ],
+            "keywords": [
+                "palindrome",
+                "reverse",
+                "pair",
+                "two ends",
+                "left right",
+                "in-place",
+                "compare",
+                "symmetric",
+                "mirror"
+            ],
+            "regex_signals": [
+                "palindrome",
+                "reverse.*string",
+                "two.*pointer",
+                "in.?place",
+                "symmetric",
+                "compare.*from.*both"
+            ],
+            "variants": [
+                {
+                    "name": "Opposite ends",
+                    "use_case": "Palindrome check, reversing",
+                    "template": "left=0, right=len-1, move toward center"
+                },
+                {
+                    "name": "Slow-fast",
+                    "use_case": "Finding middle, cycle detection",
+                    "template": "slow+=1, fast+=2"
+                }
+            ],
+            "time_complexity": "O(n)",
+            "space_complexity": "O(1)",
+            "common_mistakes": [
+                "Not handling even vs odd length palindromes",
+                "Forgetting to handle single character strings"
+            ],
+            "template_code": "def two_pointer(s):\n    left, right = 0, len(s) - 1\n    while left < right:\n        if s[left] != s[right]:\n            return False\n        left += 1\n        right -= 1\n    return True"
+        },
+        {
+            "name": "Dynamic Programming",
+            "id": "dynamic_programming",
+            "description": "Break the problem into overlapping subproblems. Store results to avoid recomputation.",
+            "when_to_use": [
+                "Counting ways to partition/decode a string",
+                "Longest palindromic subsequence/substring",
+                "Edit distance between strings",
+                "Pattern matching with wildcards",
+                "Interleaving strings"
+            ],
+            "keywords": [
+                "longest",
+                "shortest",
+                "minimum",
+                "maximum",
+                "count ways",
+                "number of",
+                "distinct subsequences",
+                "edit distance",
+                "decode",
+                "partition",
+                "palindrome"
+            ],
+            "regex_signals": [
+                "minimum.*edit",
+                "longest.*palindrom",
+                "count.*ways",
+                "number.*decode",
+                "distinct.*subsequence",
+                "interleav",
+                "wildcard.*match",
+                "regex.*match"
+            ],
+            "variants": [
+                {
+                    "name": "1D DP",
+                    "use_case": "Problems with single string, decisions at each index",
+                    "template": "dp[i] = f(dp[i-1], dp[i-2], ...)"
+                },
+                {
+                    "name": "2D DP",
+                    "use_case": "Two strings, or substring range problems",
+                    "template": "dp[i][j] = f(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])"
+                }
+            ],
+            "time_complexity": "O(n^2) typically",
+            "space_complexity": "O(n^2) or O(n) with optimization",
+            "common_mistakes": [
+                "Wrong base cases",
+                "Off-by-one in indices",
+                "Not handling empty string base case"
+            ],
+            "template_code": "def dp_approach(s, t):\n    m, n = len(s), len(t)\n    # Initialize dp table\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    # Base cases\n    for i in range(m + 1):\n        dp[i][0] = ...\n    # Fill table\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s[i-1] == t[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]"
+        },
+        {
+            "name": "Trie",
+            "id": "trie",
+            "description": "Tree data structure for efficient prefix/string storage and retrieval. Each node represents a character.",
+            "when_to_use": [
+                "Prefix matching / autocomplete",
+                "Word search in a grid",
+                "Dictionary word lookup",
+                "Longest word with all prefixes"
+            ],
+            "keywords": [
+                "prefix",
+                "trie",
+                "dictionary",
+                "word search",
+                "autocomplete",
+                "starts with",
+                "word list",
+                "concatenated words",
+                "word break"
+            ],
+            "regex_signals": [
+                "prefix.*search",
+                "implement.*trie",
+                "word.*break",
+                "starts.*with",
+                "dictionary.*lookup",
+                "concatenat.*word",
+                "word.*search.*board"
+            ],
+            "variants": [
+                {
+                    "name": "Standard Trie",
+                    "use_case": "Insert, search, startsWith",
+                    "template": "TrieNode with children[26] and is_end flag"
+                },
+                {
+                    "name": "Compressed Trie",
+                    "use_case": "Memory-efficient prefix storage",
+                    "template": "Patricia trie / Radix tree"
+                }
+            ],
+            "time_complexity": "O(m) per operation where m is word length",
+            "space_complexity": "O(ALPHABET_SIZE * m * n) total",
+            "common_mistakes": [
+                "Forgetting to mark is_end",
+                "Confusing search() and startsWith()",
+                "Not handling empty string insertion"
+            ],
+            "template_code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n    \n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            if ch not in node.children:\n                node.children[ch] = TrieNode()\n            node = node.children[ch]\n        node.is_end = True\n    \n    def search(self, word: str) -> bool:\n        node = self.root\n        for ch in word:\n            if ch not in node.children:\n                return False\n            node = node.children[ch]\n        return node.is_end\n    \n    def starts_with(self, prefix: str) -> bool:\n        node = self.root\n        for ch in prefix:\n            if ch not in node.children:\n                return False\n            node = node.children[ch]\n        return True"
+        },
+        {
+            "name": "KMP",
+            "id": "kmp",
+            "description": "Knuth-Morris-Pratt pattern matching algorithm. Uses a failure function to avoid redundant comparisons.",
+            "when_to_use": [
+                "Pattern matching in text",
+                "Find all occurrences of pattern",
+                "Shortest palindrome construction",
+                "Repeated substring pattern detection"
+            ],
+            "keywords": [
+                "pattern matching",
+                "needle",
+                "haystack",
+                "occurrences",
+                "kmp",
+                "failure function",
+                "prefix function",
+                "repeated pattern"
+            ],
+            "regex_signals": [
+                "pattern.*matching",
+                "find.*occurrence",
+                "needle.*haystack",
+                "repeated.*substring.*pattern",
+                "shortest.*palindrome"
+            ],
+            "variants": [
+                {
+                    "name": "Standard KMP",
+                    "use_case": "Find all pattern occurrences",
+                    "template": "Build failure function, then match"
+                }
+            ],
+            "time_complexity": "O(n + m)",
+            "space_complexity": "O(m)",
+            "common_mistakes": [
+                "Incorrect failure function construction",
+                "Off-by-one in match positions"
+            ],
+            "template_code": "def kmp_search(text: str, pattern: str):\n    def build_failure(p):\n        fail = [0] * len(p)\n        j = 0\n        for i in range(1, len(p)):\n            while j > 0 and p[i] != p[j]:\n                j = fail[j-1]\n            if p[i] == p[j]:\n                j += 1\n            fail[i] = j\n        return fail\n    \n    fail = build_failure(pattern)\n    j = 0\n    results = []\n    for i in range(len(text)):\n        while j > 0 and text[i] != pattern[j]:\n            j = fail[j-1]\n        if text[i] == pattern[j]:\n            j += 1\n        if j == len(pattern):\n            results.append(i - j + 1)\n            j = fail[j-1]\n    return results"
+        },
+        {
+            "name": "Backtracking",
+            "id": "backtracking",
+            "description": "Explore all possible configurations recursively, backtracking when a path fails.",
+            "when_to_use": [
+                "Generate all partitions of a string",
+                "Find all combinations of substrings",
+                "Word search in grid"
+            ],
+            "keywords": [
+                "all partitions",
+                "all combinations",
+                "generate all",
+                "find all",
+                "word search",
+                "backtrack"
+            ],
+            "regex_signals": [
+                "all.*partition",
+                "all.*combination",
+                "generate.*all",
+                "word.*search.*grid"
+            ],
+            "time_complexity": "O(n * 2^n) typically",
+            "space_complexity": "O(n) recursion depth",
+            "template_code": "def backtrack(s, start, path, result):\n    result.append(path[:])\n    for end in range(start + 1, len(s) + 1):\n        substring = s[start:end]\n        if is_valid(substring):\n            path.append(substring)\n            backtrack(s, end, path, result)\n            path.pop()"
+        }
+    ]
+}

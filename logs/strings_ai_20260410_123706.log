@@ -1,0 +1,96 @@
+2026-04-10 12:37:06 [[32mINFO[0m] strings_ai.app: New session started | id=dabda84f | level=intermediate
+2026-04-10 12:37:06 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:37:06 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:37:06 [[32mINFO[0m] strings_ai.pipeline: Pipeline initialized
+2026-04-10 12:37:06 [[32mINFO[0m] engine.llm_engine: LLMEngine initialized: model=mistral, url=http://localhost:11434
+2026-04-10 12:37:06 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:37:06 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:40:18 [[32mINFO[0m] strings_ai.app: New session started | id=574b9591 | level=intermediate
+2026-04-10 12:40:18 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:40:18 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:40:18 [[32mINFO[0m] strings_ai.pipeline: Pipeline initialized
+2026-04-10 12:40:18 [[32mINFO[0m] engine.llm_engine: LLMEngine initialized: model=mistral, url=http://localhost:11434
+2026-04-10 12:40:18 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:40:18 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:40:42 [[32mINFO[0m] strings_ai.app: New session started | id=342f93ef | level=intermediate
+2026-04-10 12:40:42 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:40:42 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:40:42 [[32mINFO[0m] strings_ai.pipeline: Pipeline initialized
+2026-04-10 12:40:42 [[32mINFO[0m] engine.llm_engine: LLMEngine initialized: model=mistral, url=http://localhost:11434
+2026-04-10 12:40:43 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:40:43 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:44:06 [[32mINFO[0m] strings_ai.app: New session started | id=4ca410b0 | level=intermediate
+2026-04-10 12:44:06 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:44:06 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:44:06 [[32mINFO[0m] strings_ai.pipeline: Pipeline initialized
+2026-04-10 12:44:06 [[32mINFO[0m] engine.llm_engine: LLMEngine initialized: model=mistral, url=http://localhost:11434
+2026-04-10 12:44:06 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:44:06 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:44:12 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:44:12 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:44:16 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:44:16 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:46:17 [[32mINFO[0m] strings_ai.app: New session started | id=8224c805 | level=intermediate
+2026-04-10 12:46:17 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:46:17 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:46:17 [[32mINFO[0m] strings_ai.pipeline: Pipeline initialized
+2026-04-10 12:46:17 [[32mINFO[0m] engine.llm_engine: LLMEngine initialized: model=mistral, url=http://localhost:11434
+2026-04-10 12:46:17 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:46:17 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:46:17 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:47:55 [[32mINFO[0m] strings_ai.app: New session started | id=4e24fc47 | level=intermediate
+2026-04-10 12:47:55 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:47:55 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:47:55 [[32mINFO[0m] strings_ai.pipeline: Pipeline initialized
+2026-04-10 12:47:55 [[32mINFO[0m] engine.llm_engine: LLMEngine initialized: model=mistral, url=http://localhost:11434
+2026-04-10 12:47:55 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:47:55 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:47:55 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:34 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:34 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:48:34 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:35 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:35 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:48:35 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:36 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:36 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:48:36 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:37 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:37 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:48:37 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:39 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:39 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:48:39 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:43 [[32mINFO[0m] strings_ai.app: Skill level updated to: beginner
+2026-04-10 12:48:43 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:43 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:48:43 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:45 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:45 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:48:45 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:46 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:46 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:48:46 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:47 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:48:47 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:48:47 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:49:35 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:49:35 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:49:35 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:49:50 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:49:50 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:49:50 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:50:00 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:50:00 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:50:00 [[31mERROR[0m] core.problem_classifier: Failed to load problems: 'str' object has no attribute 'get'
+2026-04-10 12:54:46 [[32mINFO[0m] strings_ai.app: New session started | id=ca393aa7 | level=intermediate
+2026-04-10 12:54:46 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:54:46 [[32mINFO[0m] core.problem_classifier: ProblemClassifier loaded 35 problems
+2026-04-10 12:54:46 [[32mINFO[0m] strings_ai.pipeline: Pipeline initialized
+2026-04-10 12:54:46 [[32mINFO[0m] engine.llm_engine: LLMEngine initialized: model=mistral, url=http://localhost:11434
+2026-04-10 12:54:46 [[32mINFO[0m] core.problem_classifier: ProblemClassifier loaded 35 problems
+2026-04-10 12:54:46 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:54:46 [[32mINFO[0m] core.problem_classifier: ProblemClassifier loaded 35 problems
+2026-04-10 12:55:28 [[32mINFO[0m] core.problem_classifier: ProblemClassifier loaded 35 problems
+2026-04-10 12:55:28 [[33mWARNING[0m] core.pattern_detector: Could not load patterns.json: 'list' object has no attribute 'get'
+2026-04-10 12:55:28 [[32mINFO[0m] core.problem_classifier: ProblemClassifier loaded 35 problems

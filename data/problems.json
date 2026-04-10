@@ -1,0 +1,1238 @@
+{
+    "problems": [
+        {
+            "id": "P001",
+            "title": "Longest Substring Without Repeating Characters",
+            "difficulty": "Medium",
+            "patterns": [
+                "Sliding Window",
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "sliding_window",
+                "hash_map"
+            ],
+            "description": "Given a string s, find the length of the longest substring without repeating characters.",
+            "examples": [
+                {
+                    "input": "abcabcbb",
+                    "output": 3,
+                    "explanation": "The answer is 'abc', with length 3."
+                },
+                {
+                    "input": "bbbbb",
+                    "output": 1,
+                    "explanation": "The answer is 'b', with length 1."
+                }
+            ],
+            "constraints": [
+                "0 <= s.length <= 5 * 10^4",
+                "s consists of English letters, digits, symbols and spaces."
+            ],
+            "hints": [
+                "Use a sliding window approach.",
+                "Maintain a set of characters in the current window.",
+                "When a duplicate is found, shrink the window from the left."
+            ],
+            "optimal_approach": "Sliding Window with HashMap",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(min(m,n)) where m is charset size",
+            "leetcode_id": 3
+        },
+        {
+            "id": "P002",
+            "title": "Longest Palindromic Substring",
+            "difficulty": "Medium",
+            "patterns": [
+                "Dynamic Programming",
+                "Two Pointers"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "palindrome"
+            ],
+            "description": "Given a string s, return the longest palindromic substring in s.",
+            "examples": [
+                {
+                    "input": "babad",
+                    "output": "bab",
+                    "explanation": "'aba' is also a valid answer."
+                },
+                {
+                    "input": "cbbd",
+                    "output": "bb",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 1000",
+                "s consist of only digits and English letters."
+            ],
+            "hints": [
+                "Expand around center approach works in O(n^2).",
+                "There are 2n-1 possible centers for palindromes.",
+                "Check both odd and even length palindromes."
+            ],
+            "optimal_approach": "Expand Around Center",
+            "time_complexity": "O(n^2)",
+            "space_complexity": "O(1)",
+            "leetcode_id": 5
+        },
+        {
+            "id": "P003",
+            "title": "Valid Anagram",
+            "difficulty": "Easy",
+            "patterns": [
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "hash_map",
+                "sorting"
+            ],
+            "description": "Given two strings s and t, return true if t is an anagram of s, and false otherwise.",
+            "examples": [
+                {
+                    "input": "s = 'anagram', t = 'nagaram'",
+                    "output": "true",
+                    "explanation": ""
+                },
+                {
+                    "input": "s = 'rat', t = 'car'",
+                    "output": "false",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= s.length, t.length <= 5 * 10^4",
+                "s and t consist of lowercase English letters."
+            ],
+            "hints": [
+                "Count character frequencies using a hash map.",
+                "Both strings must have identical frequency counts.",
+                "You can also sort both strings and compare."
+            ],
+            "optimal_approach": "Character Frequency Count",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(1) for fixed charset",
+            "leetcode_id": 242
+        },
+        {
+            "id": "P004",
+            "title": "Group Anagrams",
+            "difficulty": "Medium",
+            "patterns": [
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "hash_map",
+                "sorting"
+            ],
+            "description": "Given an array of strings strs, group the anagrams together.",
+            "examples": [
+                {
+                    "input": "['eat','tea','tan','ate','nat','bat']",
+                    "output": "[['bat'],['nat','tan'],['ate','eat','tea']]",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= strs.length <= 10^4"
+            ],
+            "hints": [
+                "Two strings are anagrams if their sorted forms are equal.",
+                "Use sorted string as dictionary key.",
+                "Group all strings with the same sorted key."
+            ],
+            "optimal_approach": "Sort + HashMap grouping",
+            "time_complexity": "O(n * k log k) where k is max string length",
+            "space_complexity": "O(n * k)",
+            "leetcode_id": 49
+        },
+        {
+            "id": "P005",
+            "title": "Minimum Window Substring",
+            "difficulty": "Hard",
+            "patterns": [
+                "Sliding Window",
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "sliding_window",
+                "hash_map"
+            ],
+            "description": "Given strings s and t, return the minimum window substring of s such that every character in t is included.",
+            "examples": [
+                {
+                    "input": "s = 'ADOBECODEBANC', t = 'ABC'",
+                    "output": "'BANC'",
+                    "explanation": "Minimum window is 'BANC'."
+                }
+            ],
+            "constraints": [
+                "1 <= s.length, t.length <= 10^5"
+            ],
+            "hints": [
+                "Use two pointers: left and right.",
+                "Expand right until window is valid.",
+                "Contract left to minimize window."
+            ],
+            "optimal_approach": "Sliding Window with two frequency maps",
+            "time_complexity": "O(|s| + |t|)",
+            "space_complexity": "O(|s| + |t|)",
+            "leetcode_id": 76
+        },
+        {
+            "id": "P006",
+            "title": "Implement strStr() / Needle in Haystack",
+            "difficulty": "Easy",
+            "patterns": [
+                "KMP",
+                "Two Pointers"
+            ],
+            "tags": [
+                "string",
+                "pattern_matching",
+                "kmp"
+            ],
+            "description": "Return the index of the first occurrence of needle in haystack, or -1 if not found.",
+            "examples": [
+                {
+                    "input": "haystack = 'hello', needle = 'll'",
+                    "output": 2,
+                    "explanation": ""
+                },
+                {
+                    "input": "haystack = 'aaaaa', needle = 'bba'",
+                    "output": -1,
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "0 <= haystack.length, needle.length <= 5 * 10^4"
+            ],
+            "hints": [
+                "Naive approach: O(n*m) — check every position.",
+                "KMP algorithm achieves O(n+m) with prefix table.",
+                "Build failure function for the needle string."
+            ],
+            "optimal_approach": "KMP Algorithm",
+            "time_complexity": "O(n+m)",
+            "space_complexity": "O(m)",
+            "leetcode_id": 28
+        },
+        {
+            "id": "P007",
+            "title": "Longest Common Prefix",
+            "difficulty": "Easy",
+            "patterns": [
+                "Two Pointers"
+            ],
+            "tags": [
+                "string",
+                "prefix",
+                "trie"
+            ],
+            "description": "Write a function to find the longest common prefix string amongst an array of strings.",
+            "examples": [
+                {
+                    "input": "['flower','flow','flight']",
+                    "output": "'fl'",
+                    "explanation": ""
+                },
+                {
+                    "input": "['dog','racecar','car']",
+                    "output": "''",
+                    "explanation": "No common prefix."
+                }
+            ],
+            "constraints": [
+                "1 <= strs.length <= 200"
+            ],
+            "hints": [
+                "Compare characters column by column.",
+                "Stop when mismatch or end of any string.",
+                "Trie-based approach works for many queries."
+            ],
+            "optimal_approach": "Vertical scanning",
+            "time_complexity": "O(S) where S is sum of all characters",
+            "space_complexity": "O(1)",
+            "leetcode_id": 14
+        },
+        {
+            "id": "P008",
+            "title": "Edit Distance (Levenshtein)",
+            "difficulty": "Hard",
+            "patterns": [
+                "Dynamic Programming"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "edit_distance"
+            ],
+            "description": "Given two strings word1 and word2, return the minimum number of operations required to convert word1 to word2.",
+            "examples": [
+                {
+                    "input": "word1 = 'horse', word2 = 'ros'",
+                    "output": 3,
+                    "explanation": "horse -> rorse -> rose -> ros"
+                }
+            ],
+            "constraints": [
+                "0 <= word1.length, word2.length <= 500"
+            ],
+            "hints": [
+                "Define dp[i][j] as min edits to convert word1[:i] to word2[:j].",
+                "If chars match: dp[i][j] = dp[i-1][j-1].",
+                "Else: dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])."
+            ],
+            "optimal_approach": "2D Dynamic Programming",
+            "time_complexity": "O(m*n)",
+            "space_complexity": "O(m*n) or O(min(m,n)) with optimization",
+            "leetcode_id": 72
+        },
+        {
+            "id": "P009",
+            "title": "Palindrome Partitioning",
+            "difficulty": "Medium",
+            "patterns": [
+                "Dynamic Programming",
+                "Backtracking"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "backtracking",
+                "palindrome"
+            ],
+            "description": "Given string s, partition it such that every substring is a palindrome. Return all possible partitions.",
+            "examples": [
+                {
+                    "input": "s = 'aab'",
+                    "output": "[['a','a','b'],['aa','b']]",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 16"
+            ],
+            "hints": [
+                "Use backtracking to enumerate all partitions.",
+                "Precompute palindrome check with DP.",
+                "dp[i][j] = True if s[i..j] is palindrome."
+            ],
+            "optimal_approach": "Backtracking + DP precomputation",
+            "time_complexity": "O(n * 2^n)",
+            "space_complexity": "O(n^2)",
+            "leetcode_id": 131
+        },
+        {
+            "id": "P010",
+            "title": "Word Break",
+            "difficulty": "Medium",
+            "patterns": [
+                "Dynamic Programming",
+                "Trie"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "trie",
+                "word_break"
+            ],
+            "description": "Given string s and dictionary wordDict, return true if s can be segmented into dictionary words.",
+            "examples": [
+                {
+                    "input": "s = 'leetcode', wordDict = ['leet','code']",
+                    "output": "true",
+                    "explanation": ""
+                },
+                {
+                    "input": "s = 'applepenapple', wordDict = ['apple','pen']",
+                    "output": "true",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 300"
+            ],
+            "hints": [
+                "dp[i] = True if s[:i] can be segmented.",
+                "For each i, check all j < i where dp[j] is True.",
+                "If s[j:i] is in wordDict, dp[i] = True."
+            ],
+            "optimal_approach": "1D Dynamic Programming",
+            "time_complexity": "O(n^3)",
+            "space_complexity": "O(n)",
+            "leetcode_id": 139
+        },
+        {
+            "id": "P011",
+            "title": "Implement Trie (Prefix Tree)",
+            "difficulty": "Medium",
+            "patterns": [
+                "Trie"
+            ],
+            "tags": [
+                "string",
+                "trie",
+                "design"
+            ],
+            "description": "Implement a Trie with insert, search, and startsWith methods.",
+            "examples": [
+                {
+                    "input": "insert('apple'), search('apple')",
+                    "output": "true",
+                    "explanation": ""
+                },
+                {
+                    "input": "search('app')",
+                    "output": "false",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= word.length <= 2000"
+            ],
+            "hints": [
+                "Each TrieNode has 26 children (for lowercase letters).",
+                "Mark is_end on last character of inserted word.",
+                "search() checks is_end; startsWith() doesn't."
+            ],
+            "optimal_approach": "Trie data structure",
+            "time_complexity": "O(m) per operation where m is word length",
+            "space_complexity": "O(m * n) total",
+            "leetcode_id": 208
+        },
+        {
+            "id": "P012",
+            "title": "Longest Repeating Character Replacement",
+            "difficulty": "Medium",
+            "patterns": [
+                "Sliding Window"
+            ],
+            "tags": [
+                "string",
+                "sliding_window"
+            ],
+            "description": "Given string s and integer k, find the length of the longest substring with at most k replacements to make all chars same.",
+            "examples": [
+                {
+                    "input": "s = 'AABABBA', k = 1",
+                    "output": 4,
+                    "explanation": "Replace one 'A' or 'B'."
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 10^5"
+            ],
+            "hints": [
+                "Use sliding window with max_count tracking.",
+                "Window is valid if (window_size - max_count) <= k.",
+                "Never shrink max_count — it only grows."
+            ],
+            "optimal_approach": "Sliding Window",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(1)",
+            "leetcode_id": 424
+        },
+        {
+            "id": "P013",
+            "title": "Permutation in String",
+            "difficulty": "Medium",
+            "patterns": [
+                "Sliding Window",
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "sliding_window",
+                "permutation"
+            ],
+            "description": "Return true if one of s1's permutations is a substring of s2.",
+            "examples": [
+                {
+                    "input": "s1 = 'ab', s2 = 'eidbaooo'",
+                    "output": "true",
+                    "explanation": "'ba' is a permutation of 'ab'."
+                }
+            ],
+            "constraints": [
+                "1 <= s1.length, s2.length <= 10^4"
+            ],
+            "hints": [
+                "Fixed-size sliding window of length len(s1).",
+                "Compare character frequency arrays.",
+                "Slide window one char at a time."
+            ],
+            "optimal_approach": "Fixed-size Sliding Window with frequency array",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(1)",
+            "leetcode_id": 567
+        },
+        {
+            "id": "P014",
+            "title": "Decode Ways",
+            "difficulty": "Medium",
+            "patterns": [
+                "Dynamic Programming"
+            ],
+            "tags": [
+                "string",
+                "dp"
+            ],
+            "description": "A message containing letters 'A'-'Z' is encoded as '1'-'26'. Given string s, return the number of ways to decode it.",
+            "examples": [
+                {
+                    "input": "s = '12'",
+                    "output": 2,
+                    "explanation": "'AB' or 'L'"
+                },
+                {
+                    "input": "s = '226'",
+                    "output": 3,
+                    "explanation": "'BZ', 'VF', or 'BBF'"
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 100"
+            ],
+            "hints": [
+                "dp[i] = number of ways to decode s[:i].",
+                "Single digit valid if s[i] != '0'.",
+                "Two digits valid if between 10 and 26."
+            ],
+            "optimal_approach": "1D Dynamic Programming",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(n) or O(1)",
+            "leetcode_id": 91
+        },
+        {
+            "id": "P015",
+            "title": "Reverse Words in a String",
+            "difficulty": "Medium",
+            "patterns": [
+                "Two Pointers"
+            ],
+            "tags": [
+                "string",
+                "two_pointers"
+            ],
+            "description": "Given a string s, reverse the order of the words.",
+            "examples": [
+                {
+                    "input": "s = 'the sky is blue'",
+                    "output": "'blue is sky the'",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 10^4"
+            ],
+            "hints": [
+                "Split by spaces, filter empty strings.",
+                "Reverse the word list.",
+                "In-place: reverse entire string, then each word."
+            ],
+            "optimal_approach": "Split + Reverse",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(n)",
+            "leetcode_id": 151
+        },
+        {
+            "id": "P016",
+            "title": "String to Integer (atoi)",
+            "difficulty": "Medium",
+            "patterns": [
+                "Two Pointers"
+            ],
+            "tags": [
+                "string",
+                "parsing"
+            ],
+            "description": "Implement atoi which converts a string to a 32-bit signed integer.",
+            "examples": [
+                {
+                    "input": "'42'",
+                    "output": 42,
+                    "explanation": ""
+                },
+                {
+                    "input": "'   -42'",
+                    "output": -42,
+                    "explanation": "Leading whitespace ignored."
+                }
+            ],
+            "constraints": [
+                "0 <= s.length <= 200"
+            ],
+            "hints": [
+                "Skip leading whitespace.",
+                "Handle optional sign character.",
+                "Read digits until non-digit or end.",
+                "Clamp to 32-bit integer range."
+            ],
+            "optimal_approach": "Linear scan with state machine",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(1)",
+            "leetcode_id": 8
+        },
+        {
+            "id": "P017",
+            "title": "Count and Say",
+            "difficulty": "Medium",
+            "patterns": [
+                "Two Pointers"
+            ],
+            "tags": [
+                "string",
+                "run_length_encoding"
+            ],
+            "description": "The count-and-say sequence is defined by reading off the digits of the previous term. Return the nth term.",
+            "examples": [
+                {
+                    "input": "n = 4",
+                    "output": "'1211'",
+                    "explanation": "1 -> 11 -> 21 -> 1211"
+                }
+            ],
+            "constraints": [
+                "1 <= n <= 30"
+            ],
+            "hints": [
+                "Iterate from term 1 to n.",
+                "For each term, run-length encode the previous.",
+                "Count consecutive same digits."
+            ],
+            "optimal_approach": "Iterative Run-Length Encoding",
+            "time_complexity": "O(2^n) in worst case",
+            "space_complexity": "O(2^n)",
+            "leetcode_id": 38
+        },
+        {
+            "id": "P018",
+            "title": "Zigzag Conversion",
+            "difficulty": "Medium",
+            "patterns": [
+                "Two Pointers"
+            ],
+            "tags": [
+                "string",
+                "simulation"
+            ],
+            "description": "Write code for the zigzag pattern on a given number of rows.",
+            "examples": [
+                {
+                    "input": "s = 'PAYPALISHIRING', numRows = 3",
+                    "output": "'PAHNAPLSIIGYIR'",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 1000"
+            ],
+            "hints": [
+                "Simulate the zigzag movement.",
+                "Use numRows lists to collect characters.",
+                "Toggle direction at top and bottom rows."
+            ],
+            "optimal_approach": "Row-by-row simulation",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(n)",
+            "leetcode_id": 6
+        },
+        {
+            "id": "P019",
+            "title": "Longest Valid Parentheses",
+            "difficulty": "Hard",
+            "patterns": [
+                "Dynamic Programming",
+                "Stack"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "stack",
+                "parentheses"
+            ],
+            "description": "Given a string containing just '(' and ')', return the length of the longest valid parentheses substring.",
+            "examples": [
+                {
+                    "input": "s = '(()'",
+                    "output": 2,
+                    "explanation": "Longest valid is '()'"
+                },
+                {
+                    "input": "s = ')()())'",
+                    "output": 4,
+                    "explanation": "Longest valid is '()()'"
+                }
+            ],
+            "constraints": [
+                "0 <= s.length <= 3 * 10^4"
+            ],
+            "hints": [
+                "Stack approach: push index of '(', pop on ')'.",
+                "DP approach: dp[i] = length of valid ending at i.",
+                "Two-pass approach using left/right counters."
+            ],
+            "optimal_approach": "Stack or DP",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(n)",
+            "leetcode_id": 32
+        },
+        {
+            "id": "P020",
+            "title": "Regular Expression Matching",
+            "difficulty": "Hard",
+            "patterns": [
+                "Dynamic Programming"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "regex"
+            ],
+            "description": "Implement regular expression matching with '.' and '*'.",
+            "examples": [
+                {
+                    "input": "s = 'aa', p = 'a*'",
+                    "output": "true",
+                    "explanation": "'a*' means zero or more 'a'."
+                },
+                {
+                    "input": "s = 'ab', p = '.*'",
+                    "output": "true",
+                    "explanation": "'.*' matches any string."
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 20"
+            ],
+            "hints": [
+                "dp[i][j] = True if s[:i] matches p[:j].",
+                "Handle '*' by looking at dp[i][j-2] (zero match) or dp[i-1][j] (one more match).",
+                "Base case: empty pattern matches empty string."
+            ],
+            "optimal_approach": "2D Dynamic Programming",
+            "time_complexity": "O(m*n)",
+            "space_complexity": "O(m*n)",
+            "leetcode_id": 10
+        },
+        {
+            "id": "P021",
+            "title": "Distinct Subsequences",
+            "difficulty": "Hard",
+            "patterns": [
+                "Dynamic Programming"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "subsequence"
+            ],
+            "description": "Given strings s and t, return the number of distinct subsequences of s that equals t.",
+            "examples": [
+                {
+                    "input": "s = 'rabbbit', t = 'rabbit'",
+                    "output": 3,
+                    "explanation": "Three ways to pick 'rabbit' from s."
+                }
+            ],
+            "constraints": [
+                "1 <= s.length, t.length <= 1000"
+            ],
+            "hints": [
+                "dp[i][j] = distinct subsequences of s[:i] equal to t[:j].",
+                "If s[i-1] == t[j-1]: dp[i][j] = dp[i-1][j-1] + dp[i-1][j].",
+                "Else: dp[i][j] = dp[i-1][j]."
+            ],
+            "optimal_approach": "2D Dynamic Programming",
+            "time_complexity": "O(m*n)",
+            "space_complexity": "O(m*n)",
+            "leetcode_id": 115
+        },
+        {
+            "id": "P022",
+            "title": "Interleaving String",
+            "difficulty": "Medium",
+            "patterns": [
+                "Dynamic Programming"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "interleave"
+            ],
+            "description": "Given s1, s2, s3, determine if s3 is formed by interleaving s1 and s2.",
+            "examples": [
+                {
+                    "input": "s1 = 'aabcc', s2 = 'dbbca', s3 = 'aadbbcbcac'",
+                    "output": "true",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "0 <= s1.length, s2.length <= 100"
+            ],
+            "hints": [
+                "dp[i][j] = can s3[:i+j] be formed by interleaving s1[:i] and s2[:j].",
+                "Transition from dp[i-1][j] or dp[i][j-1].",
+                "Use 2D DP table."
+            ],
+            "optimal_approach": "2D Dynamic Programming",
+            "time_complexity": "O(m*n)",
+            "space_complexity": "O(m*n)",
+            "leetcode_id": 97
+        },
+        {
+            "id": "P023",
+            "title": "Wildcard Matching",
+            "difficulty": "Hard",
+            "patterns": [
+                "Dynamic Programming"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "wildcard"
+            ],
+            "description": "Given string s and pattern p with '?' and '*', implement wildcard pattern matching.",
+            "examples": [
+                {
+                    "input": "s = 'adceb', p = '*a*b'",
+                    "output": "true",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "0 <= s.length, p.length <= 2000"
+            ],
+            "hints": [
+                "dp[i][j] = s[:i] matches p[:j].",
+                "'?' matches any single char.",
+                "'*' matches any sequence — dp[i][j] = dp[i-1][j] or dp[i][j-1]."
+            ],
+            "optimal_approach": "2D Dynamic Programming",
+            "time_complexity": "O(m*n)",
+            "space_complexity": "O(m*n)",
+            "leetcode_id": 44
+        },
+        {
+            "id": "P024",
+            "title": "Minimum Number of Deletions to Make String Palindrome",
+            "difficulty": "Medium",
+            "patterns": [
+                "Dynamic Programming"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "palindrome",
+                "lcs"
+            ],
+            "description": "Find the minimum number of characters to delete from a string to make it a palindrome.",
+            "examples": [
+                {
+                    "input": "s = 'aebcbda'",
+                    "output": 2,
+                    "explanation": "Delete 'e' and 'd'."
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 1000"
+            ],
+            "hints": [
+                "Answer = len(s) - LPS(s) where LPS is Longest Palindromic Subsequence.",
+                "LPS(s) = LCS(s, reverse(s)).",
+                "Standard LCS DP."
+            ],
+            "optimal_approach": "LCS-based DP",
+            "time_complexity": "O(n^2)",
+            "space_complexity": "O(n^2)",
+            "leetcode_id": 1312
+        },
+        {
+            "id": "P025",
+            "title": "Longest Common Subsequence",
+            "difficulty": "Medium",
+            "patterns": [
+                "Dynamic Programming"
+            ],
+            "tags": [
+                "string",
+                "dp",
+                "lcs"
+            ],
+            "description": "Given strings text1 and text2, return the length of their longest common subsequence.",
+            "examples": [
+                {
+                    "input": "text1 = 'abcde', text2 = 'ace'",
+                    "output": 3,
+                    "explanation": "LCS is 'ace'."
+                }
+            ],
+            "constraints": [
+                "1 <= text1.length, text2.length <= 1000"
+            ],
+            "hints": [
+                "dp[i][j] = LCS of text1[:i] and text2[:j].",
+                "If chars match: dp[i][j] = dp[i-1][j-1] + 1.",
+                "Else: dp[i][j] = max(dp[i-1][j], dp[i][j-1])."
+            ],
+            "optimal_approach": "2D Dynamic Programming",
+            "time_complexity": "O(m*n)",
+            "space_complexity": "O(m*n)",
+            "leetcode_id": 1143
+        },
+        {
+            "id": "P026",
+            "title": "Rabin-Karp String Search",
+            "difficulty": "Medium",
+            "patterns": [
+                "Rolling Hash",
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "rolling_hash",
+                "pattern_matching"
+            ],
+            "description": "Implement Rabin-Karp algorithm for pattern matching using rolling hash.",
+            "examples": [
+                {
+                    "input": "text = 'AABAACAADAABAABA', pattern = 'AABA'",
+                    "output": "[0, 9, 12]",
+                    "explanation": "Pattern found at these indices."
+                }
+            ],
+            "constraints": [
+                "1 <= text.length <= 10^6"
+            ],
+            "hints": [
+                "Compute hash of pattern and first window.",
+                "Roll hash: remove leftmost char, add new rightmost char.",
+                "On hash match, verify character by character."
+            ],
+            "optimal_approach": "Rolling Hash (Rabin-Karp)",
+            "time_complexity": "O(n+m) average",
+            "space_complexity": "O(1)",
+            "leetcode_id": null
+        },
+        {
+            "id": "P027",
+            "title": "Minimum Window with All Distinct Characters",
+            "difficulty": "Hard",
+            "patterns": [
+                "Sliding Window",
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "sliding_window"
+            ],
+            "description": "Find the minimum window containing all distinct characters of the string.",
+            "examples": [
+                {
+                    "input": "s = 'aabcbcdbca'",
+                    "output": "'dbca'",
+                    "explanation": "Length 4, contains all distinct chars."
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 10^5"
+            ],
+            "hints": [
+                "First find all distinct characters.",
+                "Use sliding window to find smallest window with all of them.",
+                "Shrink from left when all characters are satisfied."
+            ],
+            "optimal_approach": "Sliding Window",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(k) where k is distinct char count",
+            "leetcode_id": null
+        },
+        {
+            "id": "P028",
+            "title": "Repeated DNA Sequences",
+            "difficulty": "Medium",
+            "patterns": [
+                "Sliding Window",
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "sliding_window",
+                "hashing",
+                "biology"
+            ],
+            "description": "Find all 10-letter-long sequences (substrings) that occur more than once in a DNA string.",
+            "examples": [
+                {
+                    "input": "s = 'AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT'",
+                    "output": "['AAAAACCCCC','CCCCCAAAAA']",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "0 <= s.length <= 10^5"
+            ],
+            "hints": [
+                "Use a hash set for seen sequences.",
+                "Fixed-size sliding window of length 10.",
+                "Add to result set if seen twice."
+            ],
+            "optimal_approach": "Sliding Window + HashSet",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(n)",
+            "leetcode_id": 187
+        },
+        {
+            "id": "P029",
+            "title": "Shortest Palindrome",
+            "difficulty": "Hard",
+            "patterns": [
+                "KMP",
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "kmp",
+                "palindrome"
+            ],
+            "description": "Given string s, add characters in front to make it palindrome. Return shortest such palindrome.",
+            "examples": [
+                {
+                    "input": "s = 'aacecaaa'",
+                    "output": "'aaacecaa'",
+                    "explanation": "Add 'a' to the front."
+                },
+                {
+                    "input": "s = 'abcd'",
+                    "output": "'dcbabcd'",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "0 <= s.length <= 5 * 10^4"
+            ],
+            "hints": [
+                "Find longest palindromic prefix using KMP.",
+                "Reverse the remaining suffix and prepend.",
+                "Concatenate s + '#' + reverse(s) and build KMP failure function."
+            ],
+            "optimal_approach": "KMP failure function",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(n)",
+            "leetcode_id": 214
+        },
+        {
+            "id": "P030",
+            "title": "Concatenated Words",
+            "difficulty": "Hard",
+            "patterns": [
+                "Trie",
+                "Dynamic Programming"
+            ],
+            "tags": [
+                "string",
+                "trie",
+                "dp"
+            ],
+            "description": "Given list of words, find all words that are formed by concatenating at least two other words.",
+            "examples": [
+                {
+                    "input": "['cat','cats','catsdogcats','dog','dogcatsdog','hippopotamuses','rat','ratcatdogcat']",
+                    "output": "['catsdogcats','dogcatsdog','ratcatdogcat']",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= words.length <= 10^4"
+            ],
+            "hints": [
+                "For each word, check if it can be formed by other words (Word Break problem).",
+                "Sort by length — shorter words can only be composed of shorter ones.",
+                "Trie can speed up dictionary lookups."
+            ],
+            "optimal_approach": "Trie + Word Break DP",
+            "time_complexity": "O(n * m^3)",
+            "space_complexity": "O(n * m)",
+            "leetcode_id": 472
+        },
+        {
+            "id": "P031",
+            "title": "Longest Substring with At Most K Distinct Characters",
+            "difficulty": "Medium",
+            "patterns": [
+                "Sliding Window",
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "sliding_window"
+            ],
+            "description": "Find the length of the longest substring with at most k distinct characters.",
+            "examples": [
+                {
+                    "input": "s = 'eceba', k = 2",
+                    "output": 3,
+                    "explanation": "'ece' has 2 distinct chars."
+                }
+            ],
+            "constraints": [
+                "1 <= s.length <= 5 * 10^4"
+            ],
+            "hints": [
+                "Use sliding window with a frequency map.",
+                "Expand right, shrink left when distinct count > k.",
+                "Window size at shrink point - 1 is valid length."
+            ],
+            "optimal_approach": "Sliding Window",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(k)",
+            "leetcode_id": 340
+        },
+        {
+            "id": "P032",
+            "title": "Word Search II",
+            "difficulty": "Hard",
+            "patterns": [
+                "Trie",
+                "Backtracking"
+            ],
+            "tags": [
+                "string",
+                "trie",
+                "backtracking",
+                "dfs"
+            ],
+            "description": "Given an m x n board of characters and a list of words, find all words that can be constructed on the board.",
+            "examples": [
+                {
+                    "input": "board = [['o','a','a','n'],['e','t','a','e'],['i','h','k','r'],['i','f','l','v']], words = ['oath','pea','eat','rain']",
+                    "output": "['eat','oath']",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= words.length <= 3 * 10^4"
+            ],
+            "hints": [
+                "Build a Trie of all words.",
+                "DFS from each cell, checking Trie for valid prefixes.",
+                "Prune search when Trie node doesn't exist."
+            ],
+            "optimal_approach": "Trie + DFS Backtracking",
+            "time_complexity": "O(M * N * 4 * 3^(L-1)) where L is word length",
+            "space_complexity": "O(N) for Trie",
+            "leetcode_id": 212
+        },
+        {
+            "id": "P033",
+            "title": "Largest Number",
+            "difficulty": "Medium",
+            "patterns": [
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "sorting",
+                "custom_comparator"
+            ],
+            "description": "Given a list of non-negative integers, arrange them such that they form the largest number.",
+            "examples": [
+                {
+                    "input": "[3,30,34,5,9]",
+                    "output": "'9534330'",
+                    "explanation": "Custom sort: 9 > 5 > 34 > 3 > 30."
+                }
+            ],
+            "constraints": [
+                "1 <= nums.length <= 100"
+            ],
+            "hints": [
+                "Convert integers to strings.",
+                "Custom comparator: prefer ab over ba if ab > ba.",
+                "Handle edge case: all zeros."
+            ],
+            "optimal_approach": "Custom Sort with string concatenation comparator",
+            "time_complexity": "O(n log n)",
+            "space_complexity": "O(n)",
+            "leetcode_id": 179
+        },
+        {
+            "id": "P034",
+            "title": "Palindrome Pairs",
+            "difficulty": "Hard",
+            "patterns": [
+                "Hashing",
+                "Trie"
+            ],
+            "tags": [
+                "string",
+                "hash_map",
+                "palindrome"
+            ],
+            "description": "Given a list of unique words, find all pairs (i, j) such that words[i] + words[j] is a palindrome.",
+            "examples": [
+                {
+                    "input": "['abcd','dcba','lls','s','sssll']",
+                    "output": "[[0,1],[1,0],[3,2],[2,4]]",
+                    "explanation": ""
+                }
+            ],
+            "constraints": [
+                "1 <= words.length <= 5000"
+            ],
+            "hints": [
+                "Build a word-to-index hash map.",
+                "For each word, try all prefix/suffix splits.",
+                "Check if prefix is palindrome and reversed suffix exists."
+            ],
+            "optimal_approach": "HashMap with palindrome prefix/suffix checks",
+            "time_complexity": "O(n * k^2) where k is max word length",
+            "space_complexity": "O(n * k)",
+            "leetcode_id": 336
+        },
+        {
+            "id": "P035",
+            "title": "Find All Anagrams in a String",
+            "difficulty": "Medium",
+            "patterns": [
+                "Sliding Window",
+                "Hashing"
+            ],
+            "tags": [
+                "string",
+                "sliding_window",
+                "anagram"
+            ],
+            "description": "Given strings s and p, find all start indices of p's anagrams in s.",
+            "examples": [
+                {
+                    "input": "s = 'cbaebabacd', p = 'abc'",
+                    "output": "[0, 6]",
+                    "explanation": "'cba' at 0, 'bac' at 6."
+                }
+            ],
+            "constraints": [
+                "1 <= s.length, p.length <= 3 * 10^4"
+            ],
+            "hints": [
+                "Fixed-size sliding window of length len(p).",
+                "Use frequency array of size 26.",
+                "Compare arrays at each window position."
+            ],
+            "optimal_approach": "Fixed-size Sliding Window",
+            "time_complexity": "O(n)",
+            "space_complexity": "O(1)",
+            "leetcode_id": 438
+        }
+    ]
+}
